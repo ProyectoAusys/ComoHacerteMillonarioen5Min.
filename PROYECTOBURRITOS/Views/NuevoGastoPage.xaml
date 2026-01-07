@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PROYECTOBURRITOS.ViewModels"
+             x:Class="PROYECTOBURRITOS.NuevoGastoPage"
+             Title="Nuevo Gasto"
+             BackgroundColor="#323232">
+
+    <ContentPage.BindingContext>
+        <viewmodels:NuevoGastoViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="*,Auto,*">
+
+        <!-- TARJETA -->
+        <Frame Grid.Row="1"
+               BackgroundColor="#444444"
+               CornerRadius="18"
+               Padding="25"
+               Margin="25"
+               HasShadow="True">
+
+            <VerticalStackLayout Spacing="18">
+
+                <!-- TÍTULO -->
+                <Label Text="Nuevo Gasto"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#800000" />
+
+                <!-- MONTO -->
+                <VerticalStackLayout>
+                    <Label Text="Cantidad"
+                           FontSize="14"
+                           TextColor="#CCCCCC" />
+
+                    <Frame BackgroundColor="#555555"
+                           CornerRadius="12"
+                           Padding="10"
+                           HasShadow="False">
+                        <Entry Text="{Binding Cantidad}"
+                               Keyboard="Numeric"
+                               BackgroundColor="Transparent"
+                               Placeholder="0.00"
+                               PlaceholderColor="#AAAAAA"
+                               TextColor="White"
+                               HeightRequest="40" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- DESCRIPCIÓN -->
+                <VerticalStackLayout>
+                    <Label Text="Descripción"
+                           FontSize="14"
+                           TextColor="#CCCCCC" />
+
+                    <Frame BackgroundColor="#555555"
+                           CornerRadius="12"
+                           Padding="10"
+                           HasShadow="False">
+                        <Entry Text="{Binding Nombre}"
+                               BackgroundColor="Transparent"
+                               Placeholder="Ej. comida, transporte, etc."
+                               PlaceholderColor="#AAAAAA"
+                               TextColor="White"
+                               HeightRequest="40" />
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- GUARDAR -->
+                <Button Text="GUARDAR GASTO"
+                        Command="{Binding GuardarCommand}"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="12"
+                        BackgroundColor="#800000"
+                        HeightRequest="50" />
+
+                <!-- CANCELAR -->
+                <Button Text="CANCELAR"
+                        Command="{Binding CancelCommand}"
+                        TextColor="#CCCCCC"
+                        BackgroundColor="#666666"
+                        CornerRadius="12"
+                        HeightRequest="45" />
+
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="PROYECTOBURRITOS.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:icons="clr-namespace:PROYECTOBURRITOS.Helpers"
+    xmlns:local="clr-namespace:PROYECTOBURRITOS"
+    xmlns:more="clr-namespace:PROYECTOBURRITOS.Views"
+    FlyoutBehavior="Flyout"
+    Title="PROYECTOBURRITOS">
+
+    <!-- HEADER -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20" BackgroundColor="#7A0B0B">
+            <Label
+                Text="{Binding UsuarioNombre}"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <!-- INICIO -->
+    <FlyoutItem Title="Inicio" Route="Inicio">
+        <FlyoutItem.Icon>
+            <FontImageSource
+            FontFamily="MaterialIcons"
+            Glyph="{x:Static icons:MaterialIcons.Home}"
+            Color="Black" />
+        </FlyoutItem.Icon>
+
+        <ShellContent ContentTemplate="{DataTemplate local:paginaprincipal}" />
+    </FlyoutItem>
+
+
+    <!-- INGRESOS -->
+    <FlyoutItem Title="Ingresos">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="MaterialIcons"
+                Glyph="{x:Static icons:MaterialIcons.Income}"
+                Color="Black" />
+        </FlyoutItem.Icon>
+
+        <ShellContent ContentTemplate="{DataTemplate local:NuevoIngresoPage}" />
+    </FlyoutItem>
+
+    <!-- GASTOS -->
+    <FlyoutItem Title="Gastos">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="MaterialIcons"
+                Glyph="{x:Static icons:MaterialIcons.Expense}"
+                Color="Black" />
+        </FlyoutItem.Icon>
+
+        <ShellContent ContentTemplate="{DataTemplate local:NuevoGastoPage}" />
+    </FlyoutItem>
+
+    <!-- RESUMEN MENSUAL -->
+    <FlyoutItem Title="Resumen mensual">
+        <FlyoutItem.Icon>
+            <FontImageSource
+            FontFamily="MaterialIcons"
+            Glyph="{x:Static icons:MaterialIcons.Assessment}"
+            Color="Black" />
+        </FlyoutItem.Icon>
+
+        <ShellContent ContentTemplate="{DataTemplate more:ResumenMensualPage}" />
+    </FlyoutItem>
+
+
+    <!-- CONFIGURACIÓN -->
+    <FlyoutItem Title="Configuración" Route="Configuracion">
+        <FlyoutItem.Icon>
+            <FontImageSource
+            FontFamily="MaterialIcons"
+            Glyph="{x:Static icons:MaterialIcons.Settings}"
+            Color="Black" />
+        </FlyoutItem.Icon>
+
+        <ShellContent ContentTemplate="{DataTemplate more:ConfiguracionPage}" />
+    </FlyoutItem>
+
+
+    <!-- LOGOUT -->
+    <MenuItem
+        Text="Cerrar sesión"
+        Clicked="OnLogoutClicked">
+        <MenuItem.IconImageSource>
+            <FontImageSource
+                FontFamily="MaterialIcons"
+                Glyph="{x:Static icons:MaterialIcons.Logout}"
+                Color="Black" />
+        </MenuItem.IconImageSource>
+    </MenuItem>
+
+</Shell>

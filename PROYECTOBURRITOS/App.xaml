@@ -1,0 +1,20 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:PROYECTOBURRITOS.Converters"
+             x:Class="PROYECTOBURRITOS.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <conv:MovimientoColorConverter x:Key="MovimientoColorConverter" />
+            <conv:BoolToColorConverter x:Key="BoolToColorConverter" />
+            <conv:EnumDescriptionConverter x:Key="EnumDescriptionConverter"/>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+</Application>

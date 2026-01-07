@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PROYECTOBURRITOS.registromensual"
+             Title="Registro mensual">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Selecciona y escribe un número"
+                   FontAttributes="Bold" FontSize="18" >
+                
+            </Label>
+
+            
+            <VerticalStackLayout Spacing="6">
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="chkUno"/>
+                    <Label Text="Renta"/>
+                </HorizontalStackLayout>
+                <Entry x:Name="entryUno" Placeholder="Número para renta" Keyboard="Numeric" IsVisible="False">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry"
+                                     Binding="{Binding Source={x:Reference chkUno}, Path=IsChecked}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+            </VerticalStackLayout>
+
+            
+            <VerticalStackLayout Spacing="6">
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="chkDos"/>
+                    <Label Text="Agua"/>
+                </HorizontalStackLayout>
+                <Entry x:Name="entryDos" Placeholder="Número para agua" Keyboard="Numeric" IsVisible="False">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry"
+                                     Binding="{Binding Source={x:Reference chkDos}, Path=IsChecked}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+            </VerticalStackLayout>
+
+            
+            <VerticalStackLayout Spacing="6">
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="chkTres"/>
+                    <Label Text="Internet"/>
+                </HorizontalStackLayout>
+                <Entry x:Name="entryTres" Placeholder="Número para internet" Keyboard="Numeric" IsVisible="False">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry"
+                                     Binding="{Binding Source={x:Reference chkTres}, Path=IsChecked}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+            </VerticalStackLayout>
+
+            
+            <VerticalStackLayout Spacing="6">
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="chkCuatro"/>
+                    <Label Text="Comida"/>
+                </HorizontalStackLayout>
+                <Entry x:Name="entryCuatro" Placeholder="Número para comida" Keyboard="Numeric" IsVisible="False">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry"
+                                     Binding="{Binding Source={x:Reference chkCuatro}, Path=IsChecked}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+            </VerticalStackLayout>
+
+            
+            <VerticalStackLayout Spacing="6">
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="chkCinco"/>
+                    <Label Text="Gas"/>
+                </HorizontalStackLayout>
+                <Entry x:Name="entryCinco" Placeholder="Número para gas" Keyboard="Numeric" IsVisible="False">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry"
+                                     Binding="{Binding Source={x:Reference chkCinco}, Path=IsChecked}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="chkSeis"/>
+                    <Label Text="Gasolina"/>
+                </HorizontalStackLayout>
+                <Entry x:Name="entrySeis" Placeholder="Número para gasolina" Keyboard="Numeric" IsVisible="False">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry"
+                                     Binding="{Binding Source={x:Reference chkSeis}, Path=IsChecked}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+            </VerticalStackLayout>
+
+           
+            <VerticalStackLayout Spacing="6">
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="chkSiete"/>
+                    <Label Text="Otro"/>
+                </HorizontalStackLayout>
+                <Entry x:Name="entrySiete" Placeholder="Número para otro" Keyboard="Numeric" IsVisible="False">
+                    <Entry.Triggers>
+                        <DataTrigger TargetType="Entry"
+                                     Binding="{Binding Source={x:Reference chkSiete}, Path=IsChecked}"
+                                     Value="True">
+                            <Setter Property="IsVisible" Value="True"/>
+                        </DataTrigger>
+                    </Entry.Triggers>
+                </Entry>
+            </VerticalStackLayout>
+
+            <Button Text="Guardar"
+                Clicked="Button_Clicked"
+                 WidthRequest="280"
+                BackgroundColor="#800000"
+                HorizontalOptions="Center"
+                    TextColor="White">
+                
+            </Button>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

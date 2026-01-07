@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PROYECTOBURRITOS.MainPage"
+             BackgroundColor="#f9f2e6">
+
+    <ScrollView>
+        <VerticalStackLayout
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="15">
+
+            <Image Source="logo.png"
+                   WidthRequest="200"
+                   HeightRequest="200"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Cuida tu dinero, mejora tu futuro"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Frame BorderColor="Black"
+                   CornerRadius="15"
+                   Padding="5">
+                <Entry Placeholder="Ingresa tu usuario"
+                       Text="{Binding Usuario}"
+                       WidthRequest="280"/>
+            </Frame>
+
+            <Frame BorderColor="Black"
+                   CornerRadius="15"
+                   Padding="5">
+                <Entry Placeholder="Ingresa tu contraseña"
+                       Text="{Binding Password}"
+                       IsPassword="True"
+                       WidthRequest="280"/>
+            </Frame>
+
+            <Button Text="INICIAR SESIÓN"
+                    WidthRequest="280"
+                    BackgroundColor="#800000"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Command="{Binding LoginCommand}"/>
+
+            <Button Text="¿SIN USUARIO?"
+                    WidthRequest="280"
+                    BackgroundColor="#A52A2A"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Command="{Binding GoToRegisterCommand}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

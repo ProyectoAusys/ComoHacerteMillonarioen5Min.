@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:charts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+    x:Class="PROYECTOBURRITOS.Views.ResumenMensualPage"
+    Title="Resumen mensual"
+    BackgroundColor="#f9f2e6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Resumen financiero"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding Resumen.Mes}"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Button Text="Día"
+                        BackgroundColor="{Binding ColorDia}"
+                        TextColor="Black"
+                        Command="{Binding FiltroDiaCommand}" />
+
+                <Button Text="Semana"
+                        BackgroundColor="{Binding ColorSemana}"
+                        TextColor="Black"
+                        Command="{Binding FiltroSemanaCommand}" />
+
+                <Button Text="Mes"
+                        BackgroundColor="{Binding ColorMes}"
+                        TextColor="Black"
+                        Command="{Binding FiltroMesCommand}" />
+
+            </HorizontalStackLayout>
+
+            <Frame CornerRadius="15" Padding="15" BackgroundColor="White">
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="Ingresos" TextColor="Green"/>
+                    <Label Text="{Binding Resumen.TotalIngresos}"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="Gastos" TextColor="Red"/>
+                    <Label Text="{Binding Resumen.TotalGastos}"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="Saldo final"/>
+                    <Label Text="{Binding Resumen.SaldoFinal}"
+                           FontSize="18"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="{Binding Resumen.Estado}"
+                           FontAttributes="Bold"
+                           TextColor="DarkOrange"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="15" Padding="10" BackgroundColor="White">
+                <VerticalStackLayout>
+                    <Label Text="Evolución financiera"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <charts:ChartView Chart="{Binding Grafica}"
+                                      HeightRequest="220"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

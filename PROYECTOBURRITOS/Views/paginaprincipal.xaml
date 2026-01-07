@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:PROYECTOBURRITOS.Controls"
+             xmlns:icons="clr-namespace:PROYECTOBURRITOS.Helpers"
+             xmlns:models="clr-namespace:PROYECTOBURRITOS.Models"
+             x:Class="PROYECTOBURRITOS.paginaprincipal"
+             BackgroundColor="#323232">
+
+    <Grid>
+        <ActivityIndicator
+    IsRunning="{Binding IsBusy}"
+    IsVisible="{Binding IsBusy}"
+    Color="LightBlue"
+    HorizontalOptions="Center"
+    VerticalOptions="Center" />
+
+
+        <!-- CONTENIDO NORMAL -->
+        <ScrollView IsVisible="{Binding IsNotBusy}">
+            <VerticalStackLayout Padding="15" Spacing="15">
+
+                <!-- TARJETA DEL SALDO -->
+                <Frame Padding="16"
+                   BackgroundColor="#444444"
+                   CornerRadius="12"
+                   HasShadow="True">
+
+                    <VerticalStackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     Spacing="5">
+
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="$"
+                               FontSize="30"
+                               TextColor="#4fd8eb" />
+
+                            <Label Text="Saldo"
+                               FontAttributes="Bold"
+                               FontSize="30"
+                               TextColor="#4fd8eb" />
+                        </HorizontalStackLayout>
+
+                        <Label Text="{Binding Saldo, StringFormat='${0:F2}'}"
+                           FontAttributes="Bold"
+                           FontSize="40"
+                           TextColor="#d6d6d6" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- FILTROS -->
+                <Frame
+                    Padding="10"
+                    BackgroundColor="#3E3E3E"
+                    CornerRadius="12"
+                    HasShadow="False">
+
+                    <Grid ColumnDefinitions="*,*,Auto"
+                          ColumnSpacing="10"
+                          VerticalOptions="Center">
+
+                        <!-- FILTRO TIPO -->
+                        <Picker
+                            Grid.Column="0"
+                            Title="Tipo"
+                            SelectedItem="{Binding FiltroTipo}"
+                            TextColor="White"
+                            BackgroundColor="#5A5A5A"
+                            TitleColor="#CFCFCF">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type models:TipoMovimientoFiltro}">
+                                    <models:TipoMovimientoFiltro>Todos</models:TipoMovimientoFiltro>
+                                    <models:TipoMovimientoFiltro>Ingresos</models:TipoMovimientoFiltro>
+                                    <models:TipoMovimientoFiltro>Gastos</models:TipoMovimientoFiltro>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+
+                        <!-- FILTRO MONTO -->
+                        <Picker
+                            SelectedItem="{Binding FiltroMonto}"
+                            ItemDisplayBinding="{Binding Converter={StaticResource EnumDescriptionConverter}}"
+                            Grid.Column="1"
+                            Title="Monto"
+                            TextColor="White"
+                            BackgroundColor="#5A5A5A"
+                            TitleColor="#CFCFCF">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type models:RangoMontoFiltro}">
+                                    <models:RangoMontoFiltro>Todos</models:RangoMontoFiltro>
+                                    <models:RangoMontoFiltro>De0a100</models:RangoMontoFiltro>
+                                    <models:RangoMontoFiltro>De100a500</models:RangoMontoFiltro>
+                                    <models:RangoMontoFiltro>De500a1000</models:RangoMontoFiltro>
+                                    <models:RangoMontoFiltro>De1000a5000</models:RangoMontoFiltro>
+                                    <models:RangoMontoFiltro>MasDe5000</models:RangoMontoFiltro>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+
+                        <!-- LIMPIAR FILTROS -->
+                        <Button
+                            Grid.Column="2"
+                            Text="✕"
+                            Command="{Binding LimpiarFiltrosCommand}"
+                            BackgroundColor="#777777"
+                            TextColor="White"
+                            FontSize="18"
+                            CornerRadius="20"
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+                    </Grid>
+                </Frame>
+
+
+
+                <!-- LISTA -->
+                <CollectionView ItemsSource="{Binding Movimientos}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame CornerRadius="10"
+                               Padding="15"
+                               Margin="0,5"
+                               BackgroundColor="#555555">
+
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Descripcion}"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+
+                                    <Label Text="{Binding Monto, StringFormat='${0:F2}'}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding EsIngreso}"
+                                                         Value="true">
+                                                <Setter Property="TextColor" Value="#00C853"/>
+                                            </DataTrigger>
+
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding EsIngreso}"
+                                                         Value="false">
+                                                <Setter Property="TextColor" Value="#D50000"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+
+
+                                    <Label Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}"
+                                       FontSize="12"
+                                       TextColor="White" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- LINK DE SALUD FINANCIERA -->
+        <VerticalStackLayout
+                IsVisible="{Binding MostrarLinkSaludFinanciera}"
+                Padding="15"
+                HorizontalOptions="Center">
+
+            <Label
+                    Text="Aprende a mejorar tu salud financiera"
+                    TextColor="#1E88E5"
+                    FontAttributes="Bold"
+                    TextDecorations="Underline">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding AbrirSaludFinancieraCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+
+        <!-- OVERLAY DE CARGA -->
+        <Grid IsVisible="{Binding IsBusy}"
+          BackgroundColor="#AA000000"
+          ZIndex="10">
+
+            <controls:SkiaLottieView
+            Source="loading.json"
+            WidthRequest="140"
+            HeightRequest="140"
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

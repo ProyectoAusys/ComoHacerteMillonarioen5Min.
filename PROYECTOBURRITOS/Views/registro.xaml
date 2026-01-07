@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PROYECTOBURRITOS.ViewModels"
+             x:Class="PROYECTOBURRITOS.registro"
+             BackgroundColor="#f9f2e6">
+
+    <ContentPage.BindingContext>
+        <viewmodels:RegistroViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="REGISTRO"
+                   FontAttributes="Bold"
+                   FontSize="28"
+                   HorizontalOptions="Center"
+                   TextColor="#800000"
+                   Margin="0,10,0,20"/>
+
+            <!-- Usuario -->
+            <Frame BorderColor="Black"
+                   CornerRadius="15"
+                   Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="Nuevo usuario" FontSize="16" />
+                    <Entry Text="{Binding Usuario}"
+                           Placeholder="Usuario"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Contraseña -->
+            <Frame BorderColor="Black"
+                   CornerRadius="15"
+                   Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="Contraseña" FontSize="16" />
+                    <Entry Text="{Binding Password}"
+                           Placeholder="Contraseña"
+                           IsPassword="True"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Confirmar contraseña -->
+            <Frame BorderColor="Black" CornerRadius="15" Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="Confirmar contraseña" />
+                    <Entry IsPassword="True"
+               Text="{Binding ConfirmPassword}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- VALIDACIONES -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="• Maximo 8 caracteres"
+           TextColor="{Binding TieneLongitud, Converter={StaticResource BoolToColorConverter}}" />
+
+                <Label Text="• Una letra minúscula"
+           TextColor="{Binding TieneMinuscula, Converter={StaticResource BoolToColorConverter}}" />
+
+                <Label Text="• Un número"
+           TextColor="{Binding TieneNumero, Converter={StaticResource BoolToColorConverter}}" />
+
+                <Label Text="• Un carácter especial"
+           TextColor="{Binding TieneEspecial, Converter={StaticResource BoolToColorConverter}}" />
+            </VerticalStackLayout>
+
+
+            <!-- Salario mensual -->
+            <Frame BorderColor="Black"
+                   CornerRadius="15"
+                   Padding="15">
+                <VerticalStackLayout>
+                    <Label Text="Salario mensual" FontSize="16" />
+                    <Entry Text="{Binding Salario}"
+                           Placeholder="Ej: 500"
+                           Keyboard="Numeric"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botón registrar -->
+            <Button Text="CONFIRMAR"
+                    Command="{Binding RegistrarCommand}"
+                    BackgroundColor="#800000"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="55"/>
+
+            <!-- Botón regresar -->
+            <Button Text="REGRESAR"
+                    Command="{Binding RegresarLoginCommand}"
+                    BackgroundColor="White"
+                    TextColor="#800000"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="55"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
